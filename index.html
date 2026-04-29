@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>hbl</title>
-  <link rel="icon" href="/images/hbl3deyes.gif" type="image/gif" />
+  <link rel="icon" href="images/hbl3deyes.gif" type="image/gif" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet" />
@@ -329,25 +329,25 @@
   <!-- ABOUT -->
   <section class="about">
     <div class="rising-bg">
-      <div class="rise"><img src="/images/falling_images/2.png"  style="width:100px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/3.png"  style="width:200px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/4.png"  style="width:200px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/5.png"  style="width:300px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/6.png"  style="width:200px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/7.png"  style="width:300px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/8.png"  style="width:250px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/16.png" style="width:300px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/17.png" style="width:300px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/18.png" style="width:200px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/12.png" style="width:200px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/13.png" style="width:300px;"  alt="" /></div>
-      <div class="rise"><img src="/images/falling_images/19.png" style="width:250px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/2.png"  style="width:100px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/3.png"  style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/4.png"  style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/5.png"  style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/6.png"  style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/7.png"  style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/8.png"  style="width:250px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/16.png" style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/17.png" style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/18.png" style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/12.png" style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/13.png" style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="images/falling_images/19.png" style="width:250px;"  alt="" /></div>
     </div>
 
     <div class="about-content">
-      <img class="gif" src="/images/hbl3deyes.gif" alt="hbl" />
+      <img class="gif" src="images/hbl3deyes.gif" alt="hbl" />
       <p class="bio">is conor, sho, and adrien, who all sing, produce, and write together, often in separate poorly lit rooms.</p>
-      <img class="ep-cover" src="/images/ur-welcome-im-sorry.png" alt="ur welcome i'm sorry" />
+      <img class="ep-cover" src="images/ur-welcome-im-sorry.png" alt="ur welcome i'm sorry" />
       <p class="stream">stream our debut EP, <a href="https://distrokid.com/hyperfollow/headbodylegs/ur-welcome-im-sorry">ur welcome i'm sorry</a> on any platform.</p>
     </div>
   </section>
@@ -366,7 +366,7 @@
   </section>
 
   <!-- BANNER IMAGE -->
-  <img class="footer-img" src="/images/header.png" alt="" />
+  <img class="footer-img" src="images/header.png" alt="" />
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -380,7 +380,6 @@
 
   <script>
     const RSS_URL = 'https://headbodylegs.substack.com/feed';
-    const PROXY  = `https://api.allorigins.win/get?url=${encodeURIComponent(RSS_URL)}`;
 
     function stripHtml(html) {
       const tmp = document.createElement('div');
@@ -393,39 +392,51 @@
       return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     }
 
-    fetch(PROXY)
-      .then(r => r.json())
-      .then(({ contents }) => {
-        const list = document.getElementById('post-list');
-        const xml   = new DOMParser().parseFromString(contents, 'text/xml');
-        const items = Array.from(xml.querySelectorAll('item')).slice(0, 5);
+    function renderFeed(xmlText) {
+      const list = document.getElementById('post-list');
+      const xml  = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const items = Array.from(xml.querySelectorAll('item')).slice(0, 5);
+      if (!items.length) {
+        list.innerHTML = '<p class="posts__error">no posts yet.</p>';
+        return;
+      }
+      list.innerHTML = items.map(item => {
+        const title   = item.querySelector('title')?.textContent?.trim() || '';
+        const link    = item.querySelector('link')?.nextSibling?.textContent?.trim()
+                     || item.querySelector('link')?.textContent?.trim()
+                     || '#';
+        const pubDate = item.querySelector('pubDate')?.textContent || '';
+        const raw     = item.querySelector('description')?.textContent || '';
+        const excerpt = stripHtml(raw).replace(/\s+/g, ' ').trim().slice(0, 160);
+        return `
+          <div class="post-item">
+            <p class="post-item__date">${formatDate(pubDate)}</p>
+            <h2 class="post-item__title"><a href="${link}" target="_blank" rel="noopener">${title}</a></h2>
+            ${excerpt ? `<p class="post-item__excerpt">${excerpt}…</p>` : ''}
+          </div>`;
+      }).join('');
+    }
 
-        if (!items.length) {
-          list.innerHTML = '<p class="posts__error">no posts found.</p>';
-          return;
-        }
+    const proxies = [
+      url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+      url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+    ];
 
-        list.innerHTML = items.map(item => {
-          const title   = item.querySelector('title')?.textContent?.trim() || '';
-          const link    = item.querySelector('link')?.nextSibling?.textContent?.trim()
-                       || item.querySelector('link')?.textContent?.trim()
-                       || '#';
-          const pubDate = item.querySelector('pubDate')?.textContent || '';
-          const raw     = item.querySelector('description')?.textContent || '';
-          const excerpt = stripHtml(raw).replace(/\s+/g, ' ').trim().slice(0, 160);
-
-          return `
-            <div class="post-item">
-              <p class="post-item__date">${formatDate(pubDate)}</p>
-              <h2 class="post-item__title"><a href="${link}" target="_blank" rel="noopener">${title}</a></h2>
-              ${excerpt ? `<p class="post-item__excerpt">${excerpt}…</p>` : ''}
-            </div>`;
-        }).join('');
-      })
-      .catch(() => {
-        document.getElementById('post-list').innerHTML =
-          '<p class="posts__error">couldn\'t load posts right now.</p>';
-      });
+    (async () => {
+      for (const proxy of proxies) {
+        try {
+          const res = await fetch(proxy(RSS_URL));
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (text.includes('<item>') || text.includes('<item ')) {
+            renderFeed(text);
+            return;
+          }
+        } catch (_) {}
+      }
+      document.getElementById('post-list').innerHTML =
+        '<p class="posts__error">couldn\'t load posts right now.</p>';
+    })();
 
     document.getElementById('contact-btn').addEventListener('click', function () {
       navigator.clipboard.writeText('headbodylegs1@gmail.com').then(() => {
