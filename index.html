@@ -1,216 +1,442 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Diddit</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="/images/logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hbl</title>
+  <link rel="icon" href="/images/hbl3deyes.gif" type="image/gif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       BRAND PALETTE
+       #F0C851  gold
+       #DB91BD  pink
+       #4DA7F7  sky blue
+       #192B3B  dark navy
+       #F1F3EA  off-white
+       ============================================= */
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-snap-type: y proximity;
+    }
+
+    body {
+      overflow-y: scroll;
+      font-family: 'Young Serif', serif;
+    }
+
+    /* =============================================
+       HERO
+       ============================================= */
+    @keyframes bg-cycle {
+      0%      { background-color: #F0C851; }
+      33.333% { background-color: #F0C851; }
+      33.334% { background-color: #DB91BD; }
+      66.666% { background-color: #DB91BD; }
+      66.667% { background-color: #4DA7F7; }
+      100%    { background-color: #4DA7F7; }
+    }
+
+    @keyframes text-cycle {
+      0%      { color: #4DA7F7; }
+      33.333% { color: #4DA7F7; }
+      33.334% { color: #F0C851; }
+      66.666% { color: #F0C851; }
+      66.667% { color: #DB91BD; }
+      100%    { color: #DB91BD; }
+    }
+
+    .hero {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      overflow: hidden;
+      scroll-snap-align: start;
+      animation: bg-cycle 0.75s steps(1, end) infinite;
+    }
+
+    .letter {
+      font-family: 'Young Serif', serif;
+      font-size: min(32vw, 92vh);
+      line-height: 1;
+      user-select: none;
+      animation: text-cycle 0.75s steps(1, end) infinite;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+       ============================================= */
+    @keyframes img-rise {
+      0%   { top: 115%; }
+      100% { top: -35%; }
+    }
+
+    @keyframes img-sway {
+      0%, 100% { transform: translateX(0); }
+      50%       { transform: translateX(60px); }
+    }
+
+    .about {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background-color: #192B3B;
+      color: #F1F3EA;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      overflow: hidden;
+      scroll-snap-align: start;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .rising-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .rise {
+      position: absolute;
+      animation: img-rise linear infinite, img-sway ease-in-out infinite;
+    }
+
+    .rise:nth-child(1)  { left: 4%;  animation-duration: 11s, 3.5s; animation-delay:  0s,    0s;    }
+    .rise:nth-child(2)  { left: 13%; animation-duration: 14s, 5s;   animation-delay: -4s,   -1s;   }
+    .rise:nth-child(3)  { left: 23%; animation-duration: 10s, 4s;   animation-delay: -7s,   -2s;   }
+    .rise:nth-child(4)  { left: 34%; animation-duration: 13s, 3.5s; animation-delay: -2s,   -0.5s; }
+    .rise:nth-child(5)  { left: 44%; animation-duration: 9s,  4.5s; animation-delay: -9s,   -1.5s; }
+    .rise:nth-child(6)  { left: 54%; animation-duration: 15s, 5s;   animation-delay: -5s,   -2.5s; }
+    .rise:nth-child(7)  { left: 63%; animation-duration: 11s, 3s;   animation-delay: -8s,   -0.5s; }
+    .rise:nth-child(8)  { left: 72%; animation-duration: 12s, 4s;   animation-delay: -3s,   -1s;   }
+    .rise:nth-child(9)  { left: 80%; animation-duration: 10s, 3.5s; animation-delay: -6s,   -2s;   }
+    .rise:nth-child(10) { left: 88%; animation-duration: 14s, 5s;   animation-delay: -1s,   -0.5s; }
+    .rise:nth-child(11) { left: 18%; animation-duration: 13s, 4s;   animation-delay: -3.5s, -1.5s; }
+    .rise:nth-child(12) { left: 50%; animation-duration: 11s, 3.5s; animation-delay: -7.5s, -1s;   }
+    .rise:nth-child(13) { left: 30%; animation-duration: 12s, 4.5s; animation-delay: -5.5s, -2s;   }
+
+    .about-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .about-content .gif {
+      width: min(297px, 67.5vw);
+      height: auto;
+    }
+
+    .about-content .bio {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      line-height: 1.65;
+      color: #F1F3EA;
+    }
+
+    .about-content .ep-cover {
+      width: min(260px, 60vw);
+      height: auto;
+    }
+
+    .about-content .stream {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      line-height: 1.6;
+      color: #F1F3EA;
+    }
+
+    .about-content a {
+      color: #F0C851;
+      text-underline-offset: 3px;
+    }
+
+    .about-content a:hover {
+      color: #DB91BD;
+    }
+
+    /* =============================================
+       SUBSTACK SECTION
+       ============================================= */
+    .posts {
+      background-color: #F1F3EA;
+      color: #192B3B;
+      padding: 5rem 2rem 5rem;
+      border-top: 1px solid rgba(25, 43, 59, 0.12);
+    }
+
+    .posts__inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .posts__heading {
+      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #DB91BD;
+      margin-bottom: 2.5rem;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .post-item {
+      border-bottom: 1px solid rgba(25, 43, 59, 0.1);
+      padding-bottom: 2rem;
+    }
+
+    .post-item:last-child {
+      border-bottom: none;
+    }
+
+    .post-item__date {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #DB91BD;
+      margin-bottom: 0.4rem;
+    }
+
+    .post-item__title {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+    }
+
+    .post-item__title a {
+      color: #192B3B;
+      text-decoration: none;
+    }
+
+    .post-item__title a:hover {
+      color: #4DA7F7;
+    }
+
+    .post-item__excerpt {
+      font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+      line-height: 1.65;
+      color: rgba(25, 43, 59, 0.65);
+    }
+
+    .posts__loading,
+    .posts__error {
+      font-size: 0.9rem;
+      color: rgba(25, 43, 59, 0.5);
+    }
+
+    .posts__subscribe {
+      margin-top: 2.5rem;
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+    }
+
+    .posts__subscribe a {
+      color: #4DA7F7;
+      text-underline-offset: 3px;
+    }
+
+    .posts__subscribe a:hover {
+      color: #DB91BD;
+    }
+
+    /* =============================================
+       FOOTER IMAGE
+       ============================================= */
+    .footer-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .footer {
+      background-color: #F1F3EA;
+      color: #192B3B;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer__teaser {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .footer__meta {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: rgba(25, 43, 59, 0.5);
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .footer__contact {
+      background: none;
+      border: none;
+      font-family: 'Young Serif', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: rgba(25, 43, 59, 0.5);
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s;
+    }
+
+    .footer__contact:hover {
+      color: #4DA7F7;
+    }
+
+    .footer__contact.copied {
+      color: #DB91BD;
+    }
+  </style>
 </head>
-
 <body>
-  <!-- Top Nav (Reddit-ish) -->
-  <header class="topnav">
-    <div class="topnav__inner">
-      <a class="brand" href="#">
-        <img class="brand__text" src="/images/logo_text.png" alt="Diddit" />
-      </a>
 
-      <div class="search">
-        <img class="search__icon" src="/images/logo_icon.png" alt="" />
-        <input class="search__input" type="text" placeholder="Search Diddit" disabled />
-      </div>
+  <!-- HERO -->
+  <section class="hero">
+    <span class="letter">h</span>
+    <span class="letter">b</span>
+    <span class="letter">l</span>
+  </section>
 
-      <!-- Right side intentionally empty (no user icon/settings yet) -->
-      <div class="topnav__right"></div>
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="rising-bg">
+      <div class="rise"><img src="/images/falling_images/2.png"  style="width:100px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/3.png"  style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/4.png"  style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/5.png"  style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/6.png"  style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/7.png"  style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/8.png"  style="width:250px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/16.png" style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/17.png" style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/18.png" style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/12.png" style="width:200px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/13.png" style="width:300px;"  alt="" /></div>
+      <div class="rise"><img src="/images/falling_images/19.png" style="width:250px;"  alt="" /></div>
     </div>
-  </header>
 
-  <div class="page">
-    <!-- Left rail (sub list) -->
-    <aside class="rail">
-      <div class="card">
-        <div class="card__title">Subdiddits</div>
-        <nav class="sublist">
-          <a class="sublist__item is-active" href="#">r/tipsandtricks</a>
-          <a class="sublist__item" href="#">r/ratemycockpit</a>
-          <a class="sublist__item" href="#">r/reviews</a>
-          <a class="sublist__item" href="#">r/myexperience</a>
-          <a class="sublist__item" href="#">r/triptips</a>
-        </nav>
+    <div class="about-content">
+      <img class="gif" src="/images/hbl3deyes.gif" alt="hbl" />
+      <p class="bio">is conor, sho, and adrien, who all sing, produce, and write together, often in separate poorly lit rooms.</p>
+      <img class="ep-cover" src="/images/ur-welcome-im-sorry.png" alt="ur welcome i'm sorry" />
+      <p class="stream">stream our debut EP, <a href="https://distrokid.com/hyperfollow/headbodylegs/ur-welcome-im-sorry">ur welcome i'm sorry</a> on any platform.</p>
+    </div>
+  </section>
+
+  <!-- SUBSTACK POSTS -->
+  <section class="posts">
+    <div class="posts__inner">
+      <p class="posts__heading">from the substack</p>
+      <div class="post-list" id="post-list">
+        <p class="posts__loading">loading...</p>
       </div>
+      <p class="posts__subscribe">
+        <a href="https://headbodylegs.substack.com" target="_blank" rel="noopener">subscribe to our newsletter</a>
+      </p>
+    </div>
+  </section>
 
-      <div class="card">
-        <div class="card__title">Forum plotpoints</div>
-        <div class="small">
-          Users report memory loss and surreal waking-life effects. Over time, a thread emerges:
-          multiple users experience post suppression when talking about this.
-        </div>
-      </div>
-    </aside>
+  <!-- BANNER IMAGE -->
+  <img class="footer-img" src="/images/header.png" alt="" />
 
-    <!-- Feed -->
-    <main class="feed">
-
-      <div class="feedHeader">
-        <div class="feedHeader__left">
-          <div class="pill is-active">Hot</div>
-          <div class="pill">New</div>
-          <div class="pill">Top</div>
-        </div>
-        <div class="feedHeader__right small">Diddit · prototype</div>
-      </div>
-
-      <!-- Post template: vote column + content card -->
-      <article class="post">
-        <div class="vote">
-          <button class="vote__btn" aria-label="upvote" disabled>▲</button>
-          <div class="vote__score">2.1k</div>
-          <button class="vote__btn" aria-label="downvote" disabled>▼</button>
-        </div>
-
-        <div class="post__body">
-          <div class="post__meta">
-            <span class="sub">r/tipsandtricks</span>
-            <span class="dot">•</span>
-            Posted by <span class="user">u/forcexmuskfan</span>
-            <span class="dot">•</span>
-            6 hours ago
-          </div>
-
-          <h2 class="post__title">How to ride the chaos instead of fighting it</h2>
-
-          <div class="post__text">
-            If you’re on Standard or below, stop trying to “stay on script.” The more you resist glitches,
-            the worse they get. When something goes sideways, narrate it like it’s intentional.
-            The system seems to reward coherence, even if you’re making it up.
-          </div>
-
-          <div class="post__actions">
-            <button disabled>Comments</button>
-            <button disabled>Share</button>
-            <button disabled>Save</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="post">
-        <div class="vote">
-          <button class="vote__btn" disabled>▲</button>
-          <div class="vote__score">864</div>
-          <button class="vote__btn" disabled>▼</button>
-        </div>
-
-        <div class="post__body">
-          <div class="post__meta">
-            <span class="sub">r/tipsandtricks</span>
-            <span class="dot">•</span>
-            Posted by <span class="user">u/swirlingdervish</span>
-            <span class="dot">•</span>
-            10 hours ago
-          </div>
-
-          <h2 class="post__title">Pre-load your body</h2>
-
-          <div class="post__text">
-            Eat light and hydrate, go to the bathroom before. Stretch your neck and jaw beforehand.
-            These experiences hijack embodiment more than visuals. If your body’s tense going in,
-            the hallucination will use that tension as a prop.
-          </div>
-
-          <div class="post__actions">
-            <button disabled>Comments</button>
-            <button disabled>Share</button>
-            <button disabled>Save</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="post">
-        <div class="vote">
-          <button class="vote__btn" disabled>▲</button>
-          <div class="vote__score">1.3k</div>
-          <button class="vote__btn" disabled>▼</button>
-        </div>
-
-        <div class="post__body">
-          <div class="post__meta">
-            <span class="sub">r/ratemycockpit</span>
-            <span class="dot">•</span>
-            Posted by <span class="user">u/buffguy77</span>
-            <span class="dot">•</span>
-            1 day ago
-          </div>
-
-          <h2 class="post__title">Cockpit rating request</h2>
-
-          <div class="post__text">
-            Lots of pillows. Intention was “stay oriented.” Experience was fine, but afterward my dog kept
-            “commenting” on things. Not verbally. More like… opinions. It stopped once I fed him.
-            <div class="spacer"></div>
-            <strong>Cockpit score:</strong> 7/10 · Deducting points for lingering weirdness.
-          </div>
-
-          <div class="post__actions">
-            <button disabled>Comments</button>
-            <button disabled>Share</button>
-            <button disabled>Save</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="post is-sticky">
-        <div class="vote">
-          <button class="vote__btn" disabled>▲</button>
-          <div class="vote__score">—</div>
-          <button class="vote__btn" disabled>▼</button>
-        </div>
-
-        <div class="post__body">
-          <div class="post__meta">
-            <span class="badge">MOD</span>
-            <span class="sub">r/triptips</span>
-            <span class="dot">•</span>
-            Sticky
-          </div>
-
-          <h2 class="post__title">Mod Note</h2>
-
-          <div class="post__text">
-            Friendly reminder that interpretive drift after experiential ingestion is common and usually self-limiting.
-            Please avoid catastrophizing normal integration artifacts. If you are experiencing distress or functional
-            impairment, contact support.
-          </div>
-
-          <div class="post__actions">
-            <button disabled>Comments</button>
-            <button disabled>Share</button>
-            <button disabled>Save</button>
-          </div>
-        </div>
-      </article>
-
-    </main>
-
-    <!-- Right sidebar (about-ish) -->
-    <aside class="aside">
-      <div class="card">
-        <div class="card__title">About Diddit</div>
-        <div class="small">
-          Prototype forum UI. Nothing posts yet. Search is disabled.
-        </div>
-        <div class="hr"></div>
-        <div class="small">
-          <strong>Photo & video:</strong><br />
-          “Cockpit” examples · pillow attached to head · DIY sensory deprivation tank · drawings from memory ·
-          tips (fasting, magnesium, etc.)
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <footer class="footer small">
-    © Diddit · UI prototype
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer__teaser">shhhhhure we might be sleeping now....but we've got something big cooking. stay tuned.</p>
+    <div class="footer__meta">
+      <span>© 2026 headbodylegs</span>
+      <span>·</span>
+      <button class="footer__contact" id="contact-btn">contact</button>
+    </div>
   </footer>
+
+  <script>
+    const RSS_URL = 'https://headbodylegs.substack.com/feed';
+    const PROXY  = `https://api.allorigins.win/get?url=${encodeURIComponent(RSS_URL)}`;
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function formatDate(str) {
+      const d = new Date(str);
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    fetch(PROXY)
+      .then(r => r.json())
+      .then(({ contents }) => {
+        const list = document.getElementById('post-list');
+        const xml   = new DOMParser().parseFromString(contents, 'text/xml');
+        const items = Array.from(xml.querySelectorAll('item')).slice(0, 5);
+
+        if (!items.length) {
+          list.innerHTML = '<p class="posts__error">no posts found.</p>';
+          return;
+        }
+
+        list.innerHTML = items.map(item => {
+          const title   = item.querySelector('title')?.textContent?.trim() || '';
+          const link    = item.querySelector('link')?.nextSibling?.textContent?.trim()
+                       || item.querySelector('link')?.textContent?.trim()
+                       || '#';
+          const pubDate = item.querySelector('pubDate')?.textContent || '';
+          const raw     = item.querySelector('description')?.textContent || '';
+          const excerpt = stripHtml(raw).replace(/\s+/g, ' ').trim().slice(0, 160);
+
+          return `
+            <div class="post-item">
+              <p class="post-item__date">${formatDate(pubDate)}</p>
+              <h2 class="post-item__title"><a href="${link}" target="_blank" rel="noopener">${title}</a></h2>
+              ${excerpt ? `<p class="post-item__excerpt">${excerpt}…</p>` : ''}
+            </div>`;
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('post-list').innerHTML =
+          '<p class="posts__error">couldn\'t load posts right now.</p>';
+      });
+
+    document.getElementById('contact-btn').addEventListener('click', function () {
+      navigator.clipboard.writeText('headbodylegs1@gmail.com').then(() => {
+        this.textContent = 'email copied';
+        this.classList.add('copied');
+        setTimeout(() => {
+          this.textContent = 'contact';
+          this.classList.remove('copied');
+        }, 2000);
+      });
+    });
+  </script>
 </body>
 </html>
