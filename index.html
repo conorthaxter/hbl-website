@@ -379,64 +379,32 @@
   </footer>
 
   <script>
-    const RSS_URL = 'https://headbodylegs.substack.com/feed';
-
-    function stripHtml(html) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      return tmp.textContent || tmp.innerText || '';
-    }
+    const POSTS_URL = 'https://conorthaxter.github.io/hbl-website/posts.json';
 
     function formatDate(str) {
       const d = new Date(str);
       return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     }
 
-    function renderFeed(xmlText) {
-      const list = document.getElementById('post-list');
-      const xml  = new DOMParser().parseFromString(xmlText, 'text/xml');
-      const items = Array.from(xml.querySelectorAll('item')).slice(0, 5);
-      if (!items.length) {
-        list.innerHTML = '<p class="posts__error">no posts yet.</p>';
-        return;
-      }
-      list.innerHTML = items.map(item => {
-        const title   = item.querySelector('title')?.textContent?.trim() || '';
-        const link    = item.querySelector('link')?.nextSibling?.textContent?.trim()
-                     || item.querySelector('link')?.textContent?.trim()
-                     || '#';
-        const pubDate = item.querySelector('pubDate')?.textContent || '';
-        const raw     = item.querySelector('description')?.textContent || '';
-        const excerpt = stripHtml(raw).replace(/\s+/g, ' ').trim().slice(0, 160);
-        return `
+    fetch(POSTS_URL)
+      .then(r => r.json())
+      .then(posts => {
+        const list = document.getElementById('post-list');
+        if (!posts.length) {
+          list.innerHTML = '<p class="posts__error">no posts yet.</p>';
+          return;
+        }
+        list.innerHTML = posts.slice(0, 5).map(p => `
           <div class="post-item">
-            <p class="post-item__date">${formatDate(pubDate)}</p>
-            <h2 class="post-item__title"><a href="${link}" target="_blank" rel="noopener">${title}</a></h2>
-            ${excerpt ? `<p class="post-item__excerpt">${excerpt}…</p>` : ''}
-          </div>`;
-      }).join('');
-    }
-
-    const proxies = [
-      url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-      url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-    ];
-
-    (async () => {
-      for (const proxy of proxies) {
-        try {
-          const res = await fetch(proxy(RSS_URL));
-          if (!res.ok) continue;
-          const text = await res.text();
-          if (text.includes('<item>') || text.includes('<item ')) {
-            renderFeed(text);
-            return;
-          }
-        } catch (_) {}
-      }
-      document.getElementById('post-list').innerHTML =
-        '<p class="posts__error">couldn\'t load posts right now.</p>';
-    })();
+            <p class="post-item__date">${formatDate(p.date)}</p>
+            <h2 class="post-item__title"><a href="${p.link}" target="_blank" rel="noopener">${p.title}</a></h2>
+            ${p.excerpt ? `<p class="post-item__excerpt">${p.excerpt}</p>` : ''}
+          </div>`).join('');
+      })
+      .catch(() => {
+        document.getElementById('post-list').innerHTML =
+          '<p class="posts__error">couldn\'t load posts right now.</p>';
+      });
 
     document.getElementById('contact-btn').addEventListener('click', function () {
       navigator.clipboard.writeText('headbodylegs1@gmail.com').then(() => {
